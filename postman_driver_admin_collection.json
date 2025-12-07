@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "sataha-driver-admin",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Driver Apply",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "multipart/form-data"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Test Driver"
+            },
+            {
+              "key": "phone",
+              "value": "+97310000000"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/drivers/apply",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "drivers",
+            "apply"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Admin Approve Driver",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/drivers/<driverId>/approve",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "drivers",
+            "<driverId>",
+            "approve"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Force Assign Job",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"driverId\\\": \\\"driver123\\\"\\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/jobs/<jobId>/force-assign",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "jobs",
+            "<jobId>",
+            "force-assign"
+          ]
+        }
+      }
+    }
+  ]
+}
